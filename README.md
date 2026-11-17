@@ -8,11 +8,10 @@ Open `index.html` in a browser. The calculator is a static site and does not req
 
 ## Publish with GitHub Pages
 
-The workflow in `.github/workflows/deploy-pages.yml` publishes the site whenever changes are pushed to `main`.
+The workflow in `.github/workflows/deploy-pages.yml` enables GitHub Pages and publishes the site whenever changes are pushed to `main`.
 
-1. In the repository on GitHub, open **Settings → Pages**.
-2. Under **Build and deployment**, select **GitHub Actions** as the source.
-3. Push the site files to `main` (or rerun the workflow from the **Actions** tab).
-4. When the deployment workflow succeeds, open the URL shown under **Settings → Pages**. For this repository, it will normally be `https://nulador1998-star.github.io/Bnm-Sustainable-Energy/`.
+1. Push the site files to `main` (or rerun the workflow from the **Actions** tab).
+2. When the deployment workflow succeeds, open the URL shown in its deployment summary or under **Settings → Pages**. For this repository, it will normally be `https://nulador1998-star.github.io/Bnm-Sustainable-Energy/`.
+3. If repository policy prevents the workflow from enabling Pages, open **Settings → Pages** and select **GitHub Actions** as the source, then rerun the workflow.
 
 The calculator uses a 30-day month. Estimates depend on the appliance values and electricity price entered; they are not utility-bill quotes.
