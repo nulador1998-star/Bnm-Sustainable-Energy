@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Estimate your household electricity use and monthly energy cost.">
+    <meta name="theme-color" content="#f4f7f2">
+    <title>Energy Use Calculator | BNM Sustainable Energy</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="BNM Sustainable Energy home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BNM <span class="brand-light">Sustainable Energy</span></span>
+      </a>
+      <span class="header-note">Use energy wisely</span>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">HOUSEHOLD ENERGY PLANNER</p>
+        <h1 id="page-title">Know what your energy use costs.</h1>
+        <p class="intro-copy">Add your appliances to estimate how much electricity you use and what it could cost each month.</p>
+      </section>
+
+      <section class="summary" aria-label="Your estimated energy summary">
+        <article class="summary-card">
+          <span class="summary-label">Daily energy use</span>
+          <strong id="daily-total">0.00 <span>kWh</span></strong>
+          <span class="summary-detail">per day</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Monthly energy use</span>
+          <strong id="monthly-total">0.00 <span>kWh</span></strong>
+          <span class="summary-detail">based on 30 days</span>
+        </article>
+        <article class="summary-card summary-highlight">
+          <span class="summary-label">Estimated monthly cost</span>
+          <strong id="cost-total">$0.00</strong>
+          <span class="summary-detail">an estimate, not a utility bill</span>
+        </article>
+      </section>
+
+      <section class="calculator" aria-labelledby="appliances-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR INVENTORY</p>
+            <h2 id="appliances-title">Your appliances</h2>
+          </div>
+          <button class="button button-secondary" id="add-appliance" type="button">
+            <span aria-hidden="true">+</span> Add appliance
+          </button>
+        </div>
+
+        <div class="rate-row">
+          <label for="rate">Electricity price per kWh</label>
+          <div class="rate-input">
+            <span aria-hidden="true" id="currency-preview">$</span>
+            <input id="rate" type="number" min="0" step="any" value="0.20" inputmode="decimal">
+          </div>
+          <label class="currency-field" for="currency">Currency symbol
+            <input id="currency" type="text" value="$" maxlength="4" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Appliance</th>
+                <th scope="col">Power <span>(W)</span></th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Hours / day</th>
+                <th scope="col" class="energy-column">Daily use</th>
+                <th scope="col"><span class="visually-hidden">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="appliance-list"></tbody>
+          </table>
+          <p class="empty-state" id="empty-state" hidden>No appliances yet. Add one to get started.</p>
+        </div>
+
+        <p class="disclaimer">Estimates use the wattage and hours you enter. Actual use and electricity costs can vary.</p>
+      </section>
+
+      <footer class="site-footer">
+        <span>BNM Sustainable Energy</span>
+        <span>Small changes can make a difference.</span>
+      </footer>
+    </main>
+
+    <template id="appliance-template">
+      <tr class="appliance-row">
+        <td><input class="appliance-name" type="text" aria-label="Appliance name" placeholder="e.g. LED bulb" maxlength="60"></td>
+        <td><input class="appliance-watts" type="number" aria-label="Power in watts" min="0" step="any" value="100" inputmode="decimal"></td>
+        <td><input class="appliance-quantity" type="number" aria-label="Quantity" min="1" step="1" value="1" inputmode="numeric"></td>
+        <td><input class="appliance-hours" type="number" aria-label="Hours used per day" min="0" max="24" step="any" value="1" inputmode="decimal"></td>
+        <td class="energy-column"><span class="row-energy">0.10 kWh</span></td>
+        <td><button class="remove-button" type="button" aria-label="Remove appliance">Remove</button></td>
+      </tr>
+    </template>
+  </body>
+</html>
